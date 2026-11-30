@@ -6,7 +6,7 @@ RUN apt-get update \
  && dpkg -i /tmp/msp.deb \
  && rm -f /tmp/msp.deb \
  && apt-get update \
- && apt-get install -y aspnetcore-runtime-9.0 \
+ && apt-get install -y aspnetcore-runtime-9.0 git \
  && rm -rf /var/lib/apt/lists/*
 
 RUN dotnet --list-runtimes
@@ -15,7 +15,7 @@ RUN dotnet --list-runtimes
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /source
 
-COPY ./SS14.Watchdog/ .
+RUN git clone https://github.com/space-wizards/SS14.Watchdog.git && cd SS14.Watchdog
 RUN dotnet publish -c Release -o /app
 
 
