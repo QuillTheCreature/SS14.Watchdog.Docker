@@ -13,9 +13,10 @@ RUN dotnet --list-runtimes
 
 
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+
+RUN git clone https://github.com/space-wizards/SS14.Watchdog.git /source
 WORKDIR /source
 
-RUN git clone https://github.com/space-wizards/SS14.Watchdog.git && cd SS14.Watchdog
 RUN dotnet publish -c Release -o /app
 
 
